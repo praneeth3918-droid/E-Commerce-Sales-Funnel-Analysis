@@ -1,4 +1,12 @@
-# E-Commerce Sales Funnel Analysis
+# E-Commerce Sales Funnel Analysis 🛒
+
+![Python](https://img.shields.io/badge/Python-Data%20Analysis-3776AB?style=flat-square&logo=python&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-EDA-150458?style=flat-square&logo=pandas&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
+[![Analytics tests](https://github.com/praneeth3918-droid/E-Commerce-Sales-Funnel-Analysis/actions/workflows/analytics-tests.yml/badge.svg)](https://github.com/praneeth3918-droid/E-Commerce-Sales-Funnel-Analysis/actions/workflows/analytics-tests.yml)
+
+## Overview
 
 A **Python, Pandas, Streamlit and Plotly** analytics portfolio project using the checked-in `Ecommerce.csv`. The dashboard includes exploratory data analysis, customer-session funnel metrics, cohort analysis, revenue breakdowns, and interactive filters. A separate reproducible **SQL analytics pipeline** now demonstrates relational modeling, joins, subqueries/CTEs, aggregations, and data-quality checks with SQLite.
 
