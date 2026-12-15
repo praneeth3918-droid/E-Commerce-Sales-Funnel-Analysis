@@ -384,12 +384,36 @@ with tab_behaviour:
 
 with tab_insights:
     st.header("💡 Business Insights")
-    st.markdown("""
-    - The customer funnel identifies where the highest drop-off occurs.
-    - Customer retention decreases over time.
-    - Some product categories generate significantly higher revenue.
-    - Purchase behaviour varies across device types.
-    """)
+    st.caption("These are descriptive observations calculated from the current filters, not causal findings.")
+    if {"marketing_channel", "purchased"}.issubset(df.columns):
+        by_channel = df.groupby("marketing_channel")["purchased"].mean().dropna()
+        if not by_channel.empty:
+            best = by_channel.idxmax()
+            st.write(
+                f"Highest observed purchase rate: marketing channel code "
+                f"**{best}** ({by_channel.loc[best]:.1%}) across the filtered sessions."
+            )
+    if {"product_category", "revenue"}.issubset(df.columns):
+        by_category = df.groupby("product_category")["revenue"].sum().dropna()
+        if not by_category.empty:
+            top = by_category.idxmax()
+            st.write(
+                f"Largest observed revenue contribution: product category code "
+                f"**{top}** (${by_category.loc[top]:,.2f})."
+            )
+    if {"purchased", "session_id"}.issubset(df.columns):
+        visits = df["session_id"].nunique()
+        purchases = df.loc[df["purchased"] == 1, "session_id"].nunique()
+        if visits:
+            st.write(
+                f"Overall conversion: **{purchases / visits:.1%}** "
+                f"({purchases:,} purchasing sessions from {visits:,} sessions)."
+            )
+    st.info(
+        "The CSV uses numeric category codes without a verified label mapping. "
+        "Differences across groups do not imply causation. "
+        "Cohort retention is descriptive and may be affected by the selected filters."
+    )
 
 
 st.divider()
